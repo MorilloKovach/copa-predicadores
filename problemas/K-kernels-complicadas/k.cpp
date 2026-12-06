@@ -14,43 +14,15 @@ int main()
         long long c;
         cin>>c;
         if(c==1) continue;
-        vector<long long>divs;
-        divs.push_back(c);
         for(long long j = 2; j*j<=c; j++)
         {
-            if(c%j==0)
+            while(c%j==0)
             {
-                divs.push_back(j);
-                if(c%(c/j)==0 && (c/j) != j)
-                {
-                    divs.push_back(c/j);
-                }
+                c/=j;
+                mp[j]++;
             }
         }
-        vector<long long>divPrimos;
-        //Averiguo cuales son primos
-        for(auto &u: divs)
-        {
-            bool esPrimo = true;
-            for(long long j = 2; j*j<=u; j++)
-            {
-                if(u%j==0)
-                {
-                    esPrimo = false;
-                    break;
-                }
-            }
-            if(esPrimo) divPrimos.push_back(u);
-        }
-
-        for(auto &u: divPrimos)
-        {
-            while(c%u==0)
-            {
-                mp[u]++;
-                c/=u;
-            }
-        }
+        if(c > 1) mp[c]++;
     }
     int ans = 1;
     for(auto [u,v]: mp)

@@ -146,10 +146,9 @@ Repositorio con las soluciones en **C++** a los problemas de la **Copa Predicado
 **Archivo:** [`problemas/K-kernels-complicadas/k.cpp`](problemas/K-kernels-complicadas/k.cpp)
 
 - Calcula la cantidad de divisores del producto total $P = a_1 \cdot a_2 \cdots a_N$ (módulo $10^9 + 7$) sin multiplicar las dimensiones directamente, evitando así el desbordamiento.
-- Utiliza un `map<long long, int> mp` para acumular el exponente total de cada factor primo a través de todas las dimensiones `c` (ignorando `c == 1`):
-  - Obtiene los divisores de `c` mayores que 1 iterando hasta $\sqrt{c}$.
-  - Filtra los divisores que son primos verificando primalidad por división de prueba.
-  - Divide repetidamente `c` por cada factor primo encontrado, sumando su multiplicidad en `mp`.
+- Utiliza un `map<long long, int> mp` para acumular el exponente total de cada factor primo mediante factorización directa por división de prueba sobre cada dimensión `c`:
+  - Itera `j` desde `2` mientras `j * j <= c`, dividiendo `c` repetidamente por `j` y sumando su multiplicidad en `mp[j]`.
+  - Si al terminar el bucle queda `c > 1`, ese residuo es necesariamente un factor primo y se incrementa `mp[c]`.
 - Finalmente, aplica la fórmula de cantidad de divisores $\prod (e_i + 1) \bmod (10^9 + 7)$ recorriendo los exponentes acumulados en `mp`.
 
 ### Problema Z — Z, gracias por tanto
