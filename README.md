@@ -31,6 +31,8 @@ Repositorio con las soluciones en **C++** a los problemas de la **Copa Predicado
 │   │   └── i.cpp
 │   ├── J-jugando-con-pinturas/
 │   │   └── j.cpp
+│   ├── K-kernels-complicadas/
+│   │   └── k.cpp
 │   └── Z-z-gracias-por-tanto/
 │       └── z.cpp
 ├── .gitignore
@@ -53,6 +55,7 @@ Repositorio con las soluciones en **C++** a los problemas de la **Copa Predicado
 | **H** | Hundidos en Parciales | Criba de Eratóstenes | $O(M \log \log M)$ | [h.cpp](problemas/H-hundidos-en-parciales/h.cpp) |
 | **I** | Ingenieros sin andenes | Intervalos / Min-Heap (`std::priority_queue`) | $O(N \log N)$ | [i.cpp](problemas/I-ingenieros-sin-andenes/i.cpp) |
 | **J** | Jugando con pinturas | Simulación en grilla 2D / Flood Fill (BFS) | $O(Q \cdot R \cdot C)$ | [j.cpp](problemas/J-jugando-con-pinturas/j.cpp) |
+| **K** | Kernels complicadas | Teoría de números / Factorización en primos (`std::map`) | $O(N \cdot \sqrt{A})$ | [k.cpp](problemas/K-kernels-complicadas/k.cpp) |
 | **Z** | Z, gracias por tanto | Lectura hasta EOF (`std::getline`) | $O(\sum \|S\|)$ | [z.cpp](problemas/Z-z-gracias-por-tanto/z.cpp) |
 
 ---
@@ -138,6 +141,16 @@ Repositorio con las soluciones en **C++** a los problemas de la **Copa Predicado
   - `RELLENAR`: aplica un *flood fill* mediante **BFS** en 4 direcciones (arriba, abajo, izquierda, derecha), saliendo inmediatamente si el color destino coincide con el original.
   - `REEMPLAZAR`: sustituye todas las apariciones del color `a` por `b` en toda la grilla.
   - `COPIAR`: clona primero el bloque rectangular en un `vector<string>` auxiliar antes de pegarlo en `(r, c)` para soportar superposición y descartar celdas fuera de los bordes del canvas.
+
+### Problema K — Kernels complicadas
+**Archivo:** [`problemas/K-kernels-complicadas/k.cpp`](problemas/K-kernels-complicadas/k.cpp)
+
+- Calcula la cantidad de divisores del producto total $P = a_1 \cdot a_2 \cdots a_N$ (módulo $10^9 + 7$) sin multiplicar las dimensiones directamente, evitando así el desbordamiento.
+- Utiliza un `map<long long, int> mp` para acumular el exponente total de cada factor primo a través de todas las dimensiones `c` (ignorando `c == 1`):
+  - Obtiene los divisores de `c` mayores que 1 iterando hasta $\sqrt{c}$.
+  - Filtra los divisores que son primos verificando primalidad por división de prueba.
+  - Divide repetidamente `c` por cada factor primo encontrado, sumando su multiplicidad en `mp`.
+- Finalmente, aplica la fórmula de cantidad de divisores $\prod (e_i + 1) \bmod (10^9 + 7)$ recorriendo los exponentes acumulados en `mp`.
 
 ### Problema Z — Z, gracias por tanto
 **Archivo:** [`problemas/Z-z-gracias-por-tanto/z.cpp`](problemas/Z-z-gracias-por-tanto/z.cpp)
